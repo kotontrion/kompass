@@ -16,6 +16,7 @@ public class KompassBar.PopupNotificationWindow : Kompass.Window {
       name: "popup-notification",
       anchor: Kompass.WindowAnchor.BOTTOM |
       Kompass.WindowAnchor.LEFT,
+      layer: Kompass.Layer.OVERLAY,
       default_width: 500,
       default_height: -1
       );
