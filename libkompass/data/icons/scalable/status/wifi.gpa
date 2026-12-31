@@ -132,6 +132,8 @@
           gpa:origin='0.5'>
     <animate
             attributeName='opacity'
+            begin='gpa:states(0 1 2 3 5 6, 4)'
+            end='gpa:states(4, 0 1 2 3 5 6)'
             dur='1800ms'
             repeatCount='indefinite'
             fill='freeze'
@@ -157,12 +159,13 @@
           gpa:origin='0.5'>
     <animate
             attributeName='opacity'
-            begin='250ms'
+            begin='gpa:states(0 1 2 3 5 6, 4)'
+            end='gpa:states(4, 0 1 2 3 5 6)'
             dur='1800ms'
             repeatCount='indefinite'
             fill='freeze'
-            values='0.2; 1; 0.2'
-            keyTimes='0; 0.5; 1'/>
+            values='0.4222; 0.2; 1; 0.4222'
+            keyTimes='0; 0.1389; 0.6389; 1'/>
   </circle>
   <circle
           id='path11'
@@ -183,12 +186,13 @@
           gpa:origin='0.5'>
     <animate
             attributeName='opacity'
-            begin='500ms'
+            begin='gpa:states(0 1 2 3 5 6, 4)'
+            end='gpa:states(4, 0 1 2 3 5 6)'
             dur='1800ms'
             repeatCount='indefinite'
             fill='freeze'
-            values='0.2; 1; 0.2'
-            keyTimes='0; 0.5; 1'/>
+            values='0.6444; 0.2; 1; 0.6444'
+            keyTimes='0; 0.2778; 0.7778; 1'/>
         </circle>
   <path
           id='path12'

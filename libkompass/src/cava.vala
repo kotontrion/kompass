@@ -44,6 +44,24 @@ public class Cava : Gtk.Widget {
 
     this.default_speaker = AstalWp.get_default().get_default_speaker();
     this.cava.notify["values"].connect(() => this.queue_draw());
+
+    this.map.connect(() => this.update_mapped_count(1));
+    this.unmap.connect(() => this.update_mapped_count(-1));
+    this.update_mapped_count(0);
+  }
+
+  /**
+   * Only run cava while at least one widget showing it is mapped. The count is stored
+   * on the cava object, because multiple widgets can share the same instance.
+   */
+  private void update_mapped_count(int change) {
+    int count = this.cava.get_data<int>("kompass-mapped-count") + change;
+    this.cava.set_data<int>("kompass-mapped-count", count);
+
+    bool active = count > 0;
+    if (this.cava.active != active) {
+      this.cava.active = active;
+    }
   }
 
   class construct {
