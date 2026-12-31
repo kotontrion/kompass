@@ -72,6 +72,7 @@
             apps
             battery
             bluetooth
+            brightness
             cava
             mpris
             network
@@ -87,6 +88,7 @@
             libadwaita
             libportal
             gtk4
+            gtk4-layer-shell
             ;
         };
 
@@ -131,10 +133,12 @@
             apps
             battery
             bluetooth
+            brightness
             cava
             mpris
             network
             notifd
+            powerprofiles
             river
             tray
             wireplumber
@@ -209,6 +213,7 @@
               (astal.packages.${pkgs.stdenv.hostPlatform.system})
               apps # astal-apps-0.1
               bluetooth # astal-bluetooth-0.1
+              brightness # astal-brightness-0.1
               io # astal-io-0.1
               cava # astal-cava-0.1
               mpris # astal-mpris-0.1
