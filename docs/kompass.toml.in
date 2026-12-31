@@ -57,6 +57,11 @@ name = "AstalBluetooth"
 description = "Astal Bluetooth service"
 docs_url = "https://aylur.github.io/libastal/bluetooth/"
 
+[dependencies."AstalBrightness"]
+name = "AstalBrightness"
+description = "Astal brightness service"
+docs_url = "https://aylur.github.io/libastal/brightness/"
+
 [dependencies."AstalCava"]
 name = "AstalCava"
 description = "Astal CAVA visualizer service"

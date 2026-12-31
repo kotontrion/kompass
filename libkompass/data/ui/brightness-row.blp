@@ -1,0 +1,31 @@
+using Gtk 4.0;
+using AstalBrightness 0.1;
+
+template $KompassBrightnessRow : ListBoxRow {
+  visible: bind $has_device(template.device as <AstalBrightness.Device>.max-brightness) as <bool>;
+  selectable: false;
+  activatable: false;
+  
+  Box {
+    $KompassSvg {
+      resource: "/net/kotontrion/libkompass/icons/scalable/status/brightness.gpa";
+      state: bind $brightness_to_state(adjust.value) as <uint>;
+    }
+    Box {
+      orientation: vertical;
+      Label {
+        label: bind template.title;
+        halign: start;
+        ellipsize: end;
+      }
+      Scale {
+        hexpand: true;
+        adjustment: Adjustment adjust {
+          lower: 0;
+          upper: 1;
+          step-increment: 0.05;
+        };
+      }
+    }
+  }
+}

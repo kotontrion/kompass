@@ -7,9 +7,11 @@ public class KompassBar.Qs : Gtk.Box {
   public AstalNotifd.Notifd notifd { get; private set; }
   public AstalMpris.Mpris mpris { get; private set; }
   public AstalPowerProfiles.PowerProfiles power_profile {get; private set; }
+  public AstalBrightness.Brightness brightness { get; private set; }
 
   private SimpleActionGroup actions;
   private int count = 0;
+  private uint brightness_timeout = 0;
   
   private Settings settings;
   public string active_theme { get; set; }
@@ -27,6 +29,9 @@ public class KompassBar.Qs : Gtk.Box {
 
   [GtkChild]
   private unowned Gtk.Revealer rev_volume;
+
+  [GtkChild]
+  private unowned Gtk.Revealer rev_brightness;
 
   [GtkChild]
   private unowned Adw.Carousel players;
@@ -201,6 +206,43 @@ public class KompassBar.Qs : Gtk.Box {
     return true;
   }
 
+  [GtkCallback]
+  public uint brightness_to_state(float brightness) {
+    return Kompass.IconUtils.brightness_to_state(brightness);
+  }
+
+  [GtkCallback]
+  public bool has_backlight(uint max_brightness) {
+    return max_brightness > 0;
+  }
+
+  [GtkCallback]
+  public void on_display_arrow_clicked() {
+    nav_view.push_by_tag("display");
+  }
+
+  [GtkCallback]
+  public bool on_brightness_scroll(Gtk.EventControllerScroll scroll, double dx, double dy) {
+    if (dy != 0) {
+      var screen = this.brightness.screen;
+      float delta = dy > 0 ? -0.05f : 0.05f;
+      screen.brightness = (screen.brightness + delta).clamp(0.01f, 1.0f);
+    }
+    return true;
+  }
+
+  private void show_brightness() {
+    rev_brightness.reveal_child = true;
+    if (this.brightness_timeout != 0) {
+      GLib.Source.remove(this.brightness_timeout);
+    }
+    this.brightness_timeout = GLib.Timeout.add(2000, () => {
+      this.brightness_timeout = 0;
+      rev_brightness.reveal_child = false;
+      return GLib.Source.REMOVE;
+    });
+  }
+
   private void on_player_added(AstalMpris.Player player) {
     this.players.append(new Kompass.Player(player));
   }
@@ -222,6 +264,7 @@ public class KompassBar.Qs : Gtk.Box {
     this.notifd = AstalNotifd.get_default();
     this.mpris = AstalMpris.get_default();
     this.power_profile = AstalPowerProfiles.get_default();
+    this.brightness = AstalBrightness.get_default();
 
     this.settings = new Settings("org.gnome.desktop.interface");
     settings.bind("color-scheme", this, "active-theme", SettingsBindFlags.DEFAULT);
@@ -241,6 +284,8 @@ public class KompassBar.Qs : Gtk.Box {
         return GLib.Source.REMOVE;
       });
     });
+
+    this.brightness.screen.notify["brightness"].connect(() => this.show_brightness());
 
     this.mpris.players.@foreach((p) => this.on_player_added(p));
     this.mpris.player_added.connect((p) => this.on_player_added(p));

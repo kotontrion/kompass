@@ -1,0 +1,41 @@
+using Gtk 4.0;
+using Adw 1;
+using AstalBrightness 0.1;
+
+template $KompassBarQsDisplay : Box {
+  orientation: vertical;
+  spacing: 5;
+  Adw.HeaderBar {}
+
+  $KompassBrightnessRow {
+    title: _("Screen");
+    device: bind template.brightness as <AstalBrightness.Brightness>.screen;
+  }
+
+  $KompassBrightnessRow {
+    title: _("Keyboard");
+    device: bind template.brightness as <AstalBrightness.Brightness>.keyboard;
+  }
+
+  Label {
+    label: _("Appearance");
+    halign: start;
+    styles ["heading"]
+  }
+
+  Adw.ToggleGroup theme_group {
+    homogeneous: true;
+    Adw.Toggle {
+      name: "default";
+      label: _("System");
+    }
+    Adw.Toggle {
+      name: "prefer-light";
+      label: _("Light");
+    }
+    Adw.Toggle {
+      name: "prefer-dark";
+      label: _("Dark");
+    }
+  }
+}

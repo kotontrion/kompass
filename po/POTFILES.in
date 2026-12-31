@@ -2,6 +2,7 @@
 # Please keep this file sorted alphabetically.
 kompass/data/ui/qs.blp
 kompass/data/ui/qsAudio.blp
+kompass/data/ui/qsDisplay.blp
 kompass/data/ui/qsNotif.blp
 kompass/data/ui/qsWifi.blp
 libkompass/data/ui/bluetooth-device.blp

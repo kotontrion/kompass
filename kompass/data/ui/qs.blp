@@ -6,6 +6,7 @@ using AstalMpris 0.1;
 using AstalNetwork 0.1;
 using AstalNotifd 0.1;
 using AstalBluetooth 0.1;
+using AstalBrightness 0.1;
 using AstalPowerProfiles 0.1;
 using Kompass 0.1;
 
@@ -35,6 +36,29 @@ template $KompassBarQs: Box {
 
       Separator {}
     };    
+  }
+
+  Revealer rev_brightness {
+    child: Box {
+      orientation: vertical;
+      spacing: 5;
+
+      Kompass.AnimatedLevelBar {
+        orientation: vertical;
+        inverted: true;
+        height-request: 150;
+        max-value: 1;
+        min-value: 0;
+        value: bind template.brightness as <AstalBrightness.Brightness>.screen as <AstalBrightness.Device>.brightness;
+      }
+
+      Kompass.Svg {
+        resource: "/net/kotontrion/libkompass/icons/scalable/status/brightness.gpa";
+        state: bind $brightness_to_state(template.brightness as <AstalBrightness.Brightness>.screen as <AstalBrightness.Device>.brightness) as <uint>;
+      }
+
+      Separator {}
+    };
   }
 
   Box {
@@ -158,11 +182,11 @@ template $KompassBarQs: Box {
                 }
 
                 $KompassArrowButton {
-                  label: "Theme";
+                  label: _("Display");
                   icon: "theme-switch-symbolic";
                   clicked => $theme_clicked();
+                  arrow_clicked => $on_display_arrow_clicked();
                   subtitle: bind template.active-theme as <string>;
-                  show-arrow: false;
 
                   layout {
                     column: "0";
@@ -244,6 +268,12 @@ template $KompassBarQs: Box {
             child: $KompassBarQsWifi {};
           }
 
+          Adw.NavigationPage {
+            tag: "display";
+            title: _("Display");
+            child: $KompassBarQsDisplay {};
+          }
+
         }
       }
     }
@@ -272,6 +302,17 @@ template $KompassBarQs: Box {
       state: bind $volume_to_state(
         template.wp as <AstalWp.Wp>.audio as <AstalWp.Audio>.default-speaker as <AstalWp.Endpoint>.volume,
         template.wp as <AstalWp.Wp>.audio as <AstalWp.Audio>.default-speaker as <AstalWp.Endpoint>.mute);
+    }
+
+    Kompass.Svg {
+      resource: "/net/kotontrion/libkompass/icons/scalable/status/brightness.gpa";
+      state: bind $brightness_to_state(template.brightness as <AstalBrightness.Brightness>.screen as <AstalBrightness.Device>.brightness) as <uint>;
+      visible: bind $has_backlight(template.brightness as <AstalBrightness.Brightness>.screen as <AstalBrightness.Device>.max-brightness) as <bool>;
+
+      EventControllerScroll {
+        scroll => $on_brightness_scroll();
+        flags: vertical | discrete;
+      }
     }
 
     GestureClick {

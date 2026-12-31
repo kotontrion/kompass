@@ -41,6 +41,7 @@ the PKGBUILD can be found [here](https://codeberg.org/kotontrion/PKGBUILDS/src/b
 - astal-tray
 - astal-battery
 - astal-bluetooth
+- astal-brightness
 - astal-network
 - astal-notifd
 - astal-cava

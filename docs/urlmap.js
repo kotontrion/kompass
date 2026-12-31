@@ -9,6 +9,7 @@ baseURLs = [
     ["AstalIO", "https://aylur.github.io/libastal/io/"],
     ["AstalNotifd", "https://aylur.github.io/libastal/notifd/"],
     ["AstalBluetooth", "https://aylur.github.io/libastal/bluetooth/"],
+    ["AstalBrightness", "https://aylur.github.io/libastal/brightness/"],
     ["AstalCava", "https://aylur.github.io/libastal/cava/"],
     ["AstalMpris", "https://aylur.github.io/libastal/mpris/"],
     ["AstalRiver", "https://aylur.github.io/libastal/river/"],

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+        xmlns='http://www.w3.org/2000/svg'
+        xmlns:svg='http://www.w3.org/2000/svg'
+        xmlns:gpa='https://www.gtk.org/grappa'
+        gpa:version='1'
+        gpa:state='0'
+        width='16'
+        height='16'>
+  <circle
+          id='core'
+          fill='url(#gpa:foreground) rgb(0,0,0)'
+          stroke='none'
+          cx='8'
+          cy='8'
+          r='3'
+          class='foreground-fill'
+          gpa:fill='foreground'>
+  </circle>
+  <path
+          id='bg0'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 8.0000 2.6000 L 8.0000 1.1000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg1'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 11.8184 4.1816 L 12.8790 3.1210'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg2'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 13.4000 8.0000 L 14.9000 8.0000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg3'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 11.8184 11.8184 L 12.8790 12.8790'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg4'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 8.0000 13.4000 L 8.0000 14.9000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg5'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 4.1816 11.8184 L 3.1210 12.8790'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg6'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 2.6000 8.0000 L 1.1000 8.0000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='bg7'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-opacity='0.271875'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 4.1816 4.1816 L 3.1210 3.1210'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'>
+  </path>
+  <path
+          id='ray0'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 8.0000 2.6000 L 8.0000 1.1000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='1 2 3 4 5 6 7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray1'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 11.8184 4.1816 L 12.8790 3.1210'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='2 3 4 5 6 7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray2'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 13.4000 8.0000 L 14.9000 8.0000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='3 4 5 6 7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray3'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 11.8184 11.8184 L 12.8790 12.8790'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='4 5 6 7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray4'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 8.0000 13.4000 L 8.0000 14.9000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='5 6 7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray5'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 4.1816 11.8184 L 3.1210 12.8790'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='6 7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray6'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 2.6000 8.0000 L 1.1000 8.0000'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='7 8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+  <path
+          id='ray7'
+          visibility='hidden'
+          fill='none'
+          stroke='url(#gpa:foreground) rgb(0,0,0)'
+          stroke-width='1.6'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          d='M 4.1816 4.1816 L 3.1210 3.1210'
+          class='transparent-fill foreground-stroke'
+          gpa:stroke='foreground'
+          gpa:states='8'
+          gpa:transition-type='animate'
+          gpa:transition-easing='ease-in'
+          gpa:transition-duration='200ms'
+          gpa:origin='0'>
+  </path>
+</svg>

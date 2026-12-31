@@ -43,6 +43,10 @@ public class IconUtils {
     return state;
   }
 
+  public static uint brightness_to_state(double brightness) {
+    return (uint)Math.round(brightness.clamp(0, 1) * 8);
+  }
+
   public static uint bluetooth_to_state(bool powered, bool connected) {
     if (connected) {
       return 1;
