@@ -5,6 +5,7 @@ public class Kompass.WifiAp : Gtk.ListBoxRow {
   public AstalNetwork.AccessPoint ap { get; construct; }
 
   private SimpleActionGroup actions;
+  private SimpleAction con_action;
 
   public bool active { get; set; }
   public string description { get; private set; }
@@ -72,6 +73,10 @@ public class Kompass.WifiAp : Gtk.ListBoxRow {
   }
 
   private void check_active() {
+    if (this.ap.ap.client == null) {
+      return;
+    }
+
     this.active = wifi.active_access_point?.bssid == this.ap.bssid;
 
     this.description = this.active
@@ -96,17 +101,14 @@ public class Kompass.WifiAp : Gtk.ListBoxRow {
     Signal.connect_object(wifi, "notify::active-access-point", (Callback)check_active, this, ConnectFlags.SWAPPED);
     this.check_active();
 
-    var con_action = new SimpleAction.stateful("connected", null, new Variant.boolean(this.active));
-    con_action.change_state.connect(val => {
+    this.con_action = new SimpleAction.stateful("connected", null, new Variant.boolean(this.active));
+    this.con_action.change_state.connect(val => {
       this.clicked();
     });
-    this.bind_property("active", con_action, "state",
-                       BindingFlags.DEFAULT, (binding, srcval, ref targetval) => {
-      bool src = (bool)srcval;
-      targetval.set_variant(new Variant("b", src));
-      return true;
+    this.notify["active"].connect(() => {
+      this.con_action.set_state(new Variant.boolean(this.active));
     });
-    this.actions.add_action(con_action);
+    this.actions.add_action(this.con_action);
 
     var rem_action = new SimpleAction("forget", null);
     rem_action.activate.connect(val => {
@@ -127,6 +129,13 @@ public class Kompass.WifiAp : Gtk.ListBoxRow {
     this.actions.add_action(edit_action);
 
     this.insert_action_group("wifi-ap", this.actions);
+  }
+
+  public override void dispose() {
+    if (this.context_menu != null) {
+      this.context_menu.unparent();
+    }
+    base.dispose();
   }
 
   public int compare_to(Kompass.WifiAp other) {

@@ -2,6 +2,7 @@
 public class Kompass.BluetoothDevice : Gtk.ListBoxRow {
   public AstalBluetooth.Device device { get; construct; }
   private SimpleActionGroup actions;
+  private SimpleAction con_action;
 
   [GtkChild]
   public unowned Gtk.PopoverMenu context_menu;
@@ -48,17 +49,14 @@ public class Kompass.BluetoothDevice : Gtk.ListBoxRow {
   construct {
     this.actions = new GLib.SimpleActionGroup();
 
-    var con_action = new SimpleAction.stateful("connected", null, new Variant.boolean(device.connected));
-    con_action.change_state.connect(val => {
+    this.con_action = new SimpleAction.stateful("connected", null, new Variant.boolean(device.connected));
+    this.con_action.change_state.connect(val => {
       this.toggle_connection();
     });
-    this.device.bind_property("connected", con_action, "state",
-                              BindingFlags.DEFAULT, (binding, srcval, ref targetval) => {
-      bool src = (bool)srcval;
-      targetval.set_variant(new Variant("b", src));
-      return true;
+    this.device.notify["connected"].connect(() => {
+      this.con_action.set_state(new Variant.boolean(this.device.connected));
     });
-    this.actions.add_action(con_action);
+    this.actions.add_action(this.con_action);
 
     var rem_action = new SimpleAction("remove", null);
     rem_action.activate.connect(val => {
@@ -86,5 +84,12 @@ public class Kompass.BluetoothDevice : Gtk.ListBoxRow {
       this.svg.set_frame_clock(this.get_frame_clock());
       update_svg_state();
     });
+  }
+
+  public override void dispose() {
+    if (this.context_menu != null) {
+      this.context_menu.unparent();
+    }
+    base.dispose();
   }
 }
