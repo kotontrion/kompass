@@ -4,9 +4,15 @@
       type = "github";
       owner = "Aylur";
       repo = "astal";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixpkgs.follows = "astal/nixpkgs";
+    nixpkgs = {
+      type = "github";
+      owner = "nixos";
+      repo = "nixpkgs";
+      ref = "nixos-unstable";
+    };
 
     systems = {
       type = "github";
@@ -271,6 +277,7 @@
             apps
             battery
             bluetooth
+            brightness
             cava
             io
             mpris
@@ -285,7 +292,7 @@
           inherit
             (pkgs)
             libadwaita
-            libnm
+            networkmanager
             libnma-gtk4
             libportal
             gtk4
