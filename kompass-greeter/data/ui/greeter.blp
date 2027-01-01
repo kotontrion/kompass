@@ -1,0 +1,75 @@
+using Gtk 4.0;
+using AstalBattery 0.1;
+using Kompass 0.1;
+
+template $KompassGreeterGreeter: Box {
+  orientation: vertical;
+  styles ["greeter"]
+
+  Overlay {
+    hexpand: true;
+    vexpand: true;
+
+    Box {}
+
+    [overlay]
+    Kompass.LoginCard card {
+      halign: center;
+      valign: center;
+      button-label: _("Log in");
+      username: bind template.login as <$KompassGreeterLogin>.username;
+      message: bind template.login as <$KompassGreeterLogin>.message;
+      message-is-error: bind template.login as <$KompassGreeterLogin>.message-is-error;
+      submit => $on_submit();
+    }
+
+    [overlay]
+    Box {
+      halign: center;
+      valign: end;
+      margin-bottom: 24;
+      spacing: 12;
+      styles ["greeter-status-bar"]
+
+      DropDown session_selector {
+        tooltip-text: _("Session");
+      }
+
+      Box {
+        spacing: 6;
+        visible: bind $battery_available(template.battery as <AstalBattery.Device>) as <bool>;
+
+        Image {
+          icon-name: bind template.battery as <AstalBattery.Device>.battery-icon-name;
+        }
+
+        Label {
+          label: bind $battery_label(template.battery as <AstalBattery.Device>.percentage) as <string>;
+        }
+      }
+
+      Box {
+        Button {
+          icon-name: "weather-clear-night-symbolic";
+          tooltip-text: _("Suspend");
+          clicked => $on_suspend();
+          styles ["flat"]
+        }
+
+        Button {
+          icon-name: "system-reboot-symbolic";
+          tooltip-text: _("Restart");
+          clicked => $on_reboot();
+          styles ["flat"]
+        }
+
+        Button {
+          icon-name: "system-shutdown-symbolic";
+          tooltip-text: _("Power off");
+          clicked => $on_power_off();
+          styles ["flat"]
+        }
+      }
+    }
+  }
+}

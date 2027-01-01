@@ -1,9 +1,15 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
+kompass-greeter/data/ui/greeter.blp
+kompass-greeter/src/login.vala
+kompass-lock/data/ui/lockscreen.blp
+kompass-lock/src/application.vala
+kompass-lock/src/lockscreen.vala
 kompass/data/ui/qs.blp
 kompass/data/ui/qsAudio.blp
 kompass/data/ui/qsDisplay.blp
 kompass/data/ui/qsNotif.blp
 kompass/data/ui/qsWifi.blp
 libkompass/data/ui/bluetooth-device.blp
+libkompass/data/ui/login-card.blp
 libkompass/data/ui/wifi-ap.blp

@@ -1,0 +1,9 @@
+.greeter {
+  background: #{"@window_bg_color"};
+}
+
+.greeter-status-bar {
+  padding: 0.4rem;
+  border-radius: 1rem;
+  background: #{"alpha(@card_bg_color, 0.94)"};
+}

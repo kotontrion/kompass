@@ -1,0 +1,54 @@
+using Gtk 4.0;
+
+template $KompassLoginCard: Box {
+  orientation: vertical;
+  halign: center;
+  spacing: 12;
+  styles ["login-card"]
+
+  Label time {
+    halign: center;
+    styles ["login-card-time"]
+  }
+
+  Label date {
+    halign: center;
+    styles ["login-card-date"]
+  }
+
+  Box user_area {
+    halign: center;
+    margin-top: 12;
+    styles ["login-card-user"]
+
+    Label user {
+      label: bind template.username;
+    }
+  }
+
+  Label status {
+    halign: center;
+    justify: center;
+    wrap: true;
+    max-width-chars: 40;
+    styles ["login-card-status"]
+  }
+
+  Entry visible_input {
+    hexpand: true;
+    placeholder-text: _("Response");
+    activate => $on_submit();
+  }
+
+  PasswordEntry secret_input {
+    hexpand: true;
+    placeholder-text: _("Password");
+    show-peek-icon: false;
+    activate => $on_submit();
+  }
+
+  Button submit_button {
+    label: bind template.button-label;
+    clicked => $on_submit();
+  }
+}

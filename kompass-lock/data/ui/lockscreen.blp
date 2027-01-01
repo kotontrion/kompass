@@ -28,71 +28,15 @@ template $KompassLockLockscreen: Box {
     }
 
     [overlay]
-    Box content {
+    Kompass.LoginCard card {
       halign: center;
       valign: center;
-
-      Box card {
-        orientation: vertical;
-        halign: center;
-        spacing: 12;
-        styles ["lockscreen-card"]
-
-        Label time {
-          halign: center;
-          styles ["lockscreen-time"]
-        }
-
-        Label date {
-          halign: center;
-          styles ["lockscreen-date"]
-        }
-
-        Label user {
-          halign: center;
-          margin-top: 12;
-          styles ["lockscreen-user"]
-        }
-
-        Label status {
-          halign: center;
-          label: bind template.app as <$KompassLockApplication>.auth-message;
-          styles ["lockscreen-status", "error"]
-        }
-
-        Box prompt {
-          orientation: vertical;
-          spacing: 12;
-          visible: bind template.app as <$KompassLock.Application>.auth-prompt-visible;
-
-          Entry visible_input {
-            hexpand: true;
-            placeholder-text: _("Response");
-            visible: bind template.app as <$KompassLock.Application>.auth-prompt-visible-response;
-            sensitive: bind template.app as <$KompassLockApplication>.auth-input-enabled;
-            activates-default: true;
-            activate => $authenticate();
-          }
-
-          PasswordEntry secret_input {
-            hexpand: true;
-            placeholder-text: _("Password");
-            show-peek-icon: false;
-            visible: bind template.app as <$KompassLock.Application>.auth-prompt-secret;
-            sensitive: bind template.app as <$KompassLockApplication>.auth-input-enabled;
-            activates-default: true;
-            activate => $authenticate();
-          }
-        }
-
-        Button unlock_button {
-          label: _("Unlock");
-          sensitive: bind template.app as <$KompassLockApplication>.auth-input-enabled;
-          receives-default: true;
-          clicked => $authenticate();
-        }
-      }
-
+      button-label: _("Unlock");
+      message: bind template.app as <$KompassLockApplication>.auth-message;
+      prompt-visible: bind template.app as <$KompassLockApplication>.auth-prompt-visible;
+      prompt-secret: bind template.app as <$KompassLockApplication>.auth-prompt-secret;
+      input-enabled: bind template.app as <$KompassLockApplication>.auth-input-enabled;
+      submit => $authenticate();
     }
 
     [overlay]

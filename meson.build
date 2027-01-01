@@ -35,6 +35,10 @@ if 'kompass-lock' in targets or 'all' in targets
   subdir('kompass-lock')
 endif
 
+if 'kompass-greeter' in targets or 'all' in targets
+  subdir('kompass-greeter')
+endif
+
 subdir('po')
 
 

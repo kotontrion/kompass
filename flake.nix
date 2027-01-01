@@ -301,6 +301,62 @@
         };
       };
 
+      kompass-greeter = pkgs.stdenv.mkDerivation {
+        pname = "kompass-greeter";
+        version = getMesonValue "version: '" "${self}/meson.build";
+        src = ./.;
+
+        mesonFlags = [
+          "-Dbuild_target=kompass-greeter"
+        ];
+
+        nativeBuildInputs = attrValues {
+          inherit
+            (pkgs)
+            meson
+            ninja
+            pkg-config
+            wrapGAppsHook4
+            vala
+            gobject-introspection
+            blueprint-compiler
+            dart-sass
+            gawk
+            ;
+        };
+
+        buildInputs = attrValues {
+          inherit
+            (astal.packages.${pkgs.stdenv.hostPlatform.system})
+            apps
+            battery
+            bluetooth
+            brightness
+            cava
+            greet
+            io
+            mpris
+            network
+            notifd
+            river
+            tray
+            wireplumber
+            wl
+            ;
+
+          inherit
+            (pkgs)
+            json-glib
+            libadwaita
+            networkmanager
+            libnma-gtk4
+            libportal
+            gtk4
+            gtk4-layer-shell
+            ;
+        };
+      };
+
       default = self.packages.${pkgs.stdenv.hostPlatform.system}.kompass;
     });
 

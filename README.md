@@ -47,6 +47,8 @@ the PKGBUILD can be found [here](https://codeberg.org/kotontrion/PKGBUILDS/src/b
 - astal-cava
 - astal-apps
 - astal-wireplumber
+- astal-auth
+- astal-greet
 - slurp
 - wf-recorder
 

@@ -1,33 +1,9 @@
-lockscreen {
+.lockscreen {
   background: #{"@window_bg_color"};
 }
 
 .lockscreen-cava > cava {
   color: #{"alpha(@accent_bg_color, 0.9)"};
-}
-
-.lockscreen-card {
-  min-width: 26rem;
-  padding: 2rem;
-  border-radius: 1rem;
-  background: #{"alpha(@card_bg_color, 0.94)"};
-}
-
-.lockscreen-time {
-  font-size: 4rem;
-  font-weight: bold;
-}
-
-.lockscreen-date {
-  font-size: 1.1rem;
-  opacity: 0.8;
-}
-
-.lockscreen-user {
-  margin-top: 0.5rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.03rem;
 }
 
 .lockscreen-sidebar {
@@ -48,10 +24,6 @@ lockscreen {
 
 .lockscreen-media carousel {
   border-radius: 0.5rem;
-}
-
-.lockscreen-status {
-  min-height: 1.4rem;
 }
 
 .mpris-player {

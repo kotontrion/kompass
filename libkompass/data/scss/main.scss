@@ -5,6 +5,7 @@
 }
 
 @include meta.load-css("arrow-button");
+@include meta.load-css("login-card");
 
 searchresultprovider > revealer > box {
   padding-top: 0.5rem;

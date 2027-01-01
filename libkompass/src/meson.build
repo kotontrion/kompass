@@ -46,6 +46,7 @@ libkompass_vala_sources += [config] + files(
   'vertical-clock.vala',
   'search-provider.vala',
   'launcher.vala',
+  'login-card.vala',
   'search-result-button.vala',
   'window.vala',
   'wifi-ap.vala'

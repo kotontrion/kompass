@@ -1,6 +1,7 @@
 build/
 .cache/
 cache/
+.idea/
 
 # Nix
 result

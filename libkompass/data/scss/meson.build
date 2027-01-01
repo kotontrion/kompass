@@ -1,7 +1,8 @@
 sass = find_program('sass')
 
 scss_deps = files(
-  'arrow-button.scss'
+  'arrow-button.scss',
+  'login-card.scss'
 )
 
 scss = custom_target('scss',

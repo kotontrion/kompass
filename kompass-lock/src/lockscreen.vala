@@ -4,7 +4,6 @@ public class Lockscreen : Gtk.Box {
   private const int SIDEBAR_EDGE_WIDTH = 48;
   private const int SIDEBAR_CLOSE_DELAY = 350;
 
-  private uint clock_interval;
   private uint sidebar_close_timeout = 0;
   private Gtk.EventControllerMotion pointer_motion;
 
@@ -14,15 +13,7 @@ public class Lockscreen : Gtk.Box {
   public AstalBattery.Device? battery { get; private set; }
 
   [GtkChild]
-  private unowned Gtk.Label time;
-  [GtkChild]
-  private unowned Gtk.Label date;
-  [GtkChild]
-  private unowned Gtk.Label user;
-  [GtkChild]
-  private unowned Gtk.Entry visible_input;
-  [GtkChild]
-  private unowned Gtk.PasswordEntry secret_input;
+  private unowned Kompass.LoginCard card;
   [GtkChild]
   private unowned Adw.Carousel media_players;
   [GtkChild]
@@ -129,22 +120,14 @@ public class Lockscreen : Gtk.Box {
     media_panel.visible = media_players.get_first_child() != null;
   }
 
-  private void update_clock() {
-    var now = new GLib.DateTime.now_local();
-    time.label = now.format("%H:%M");
-    date.label = now.format("%A, %d %B");
-  }
-
   [GtkCallback]
-  public void authenticate() {
-    var response = secret_input.visible ? secret_input.text : visible_input.text;
+  public void authenticate(string response) {
     app.authenticate();
     app.submit_response(response);
   }
 
   construct {
-    var username = Environment.get_user_name();
-    user.label = username;
+    card.username = Environment.get_user_name();
 
     speaker = AstalWp.get_default().audio.default_speaker;
     screen = AstalBrightness.get_default().screen;
@@ -154,17 +137,9 @@ public class Lockscreen : Gtk.Box {
     pointer_motion = new Gtk.EventControllerMotion();
     pointer_motion.motion.connect(handle_pointer_motion);
     add_controller(pointer_motion);
-
-    clock_interval = GLib.Timeout.add(15000, () => {
-      update_clock();
-      return GLib.Source.CONTINUE;
-    });
-
-    update_clock();
   }
 
   public override void dispose() {
-    GLib.Source.remove(clock_interval);
     if (sidebar_close_timeout != 0) {
       GLib.Source.remove(sidebar_close_timeout);
     }

@@ -1,0 +1,27 @@
+.login-card {
+  min-width: 26rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #{"alpha(@card_bg_color, 0.94)"};
+}
+
+.login-card-time {
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.login-card-date {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.login-card-user {
+  margin-top: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+}
+
+.login-card-status {
+  min-height: 1.4rem;
+}

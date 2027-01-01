@@ -1,0 +1,2 @@
+# Remembers the last user and session
+d /var/cache/kompass-greeter 0750 greeter greeter -
